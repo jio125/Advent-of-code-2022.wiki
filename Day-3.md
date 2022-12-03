@@ -35,6 +35,8 @@ In the above example, the priority of the item type that appears in both compart
 
 Find the item type that appears in both compartments of each rucksack. **What is the sum of the priorities of those item types?**
 
+***
+
 # Puzzle 2
 
 As you finish identifying the misplaced items, the Elves come to you with another issue.
@@ -66,3 +68,31 @@ In the first group, the only item type that appears in all three rucksacks is lo
 Priorities for these items must still be found to organize the sticker attachment efforts: here, they are 18 (r) for the first group and 52 (Z) for the second group. The sum of these is 70.
 
 Find the item type that corresponds to the badges of each three-Elf group. **What is the sum of the priorities of those item types?**
+
+***
+
+# Implementation
+
+The input file `input.txt` is read into a vector of strings named `sacks` that is used for the remainder of the program.
+
+## Puzzle 1
+
+For every string in the vector `sacks`, split it into two equal-length substrings. Then for each character in the first substring check for that character in the second substring. If that character is found in the second substring then we have found the common item. Calculate the priority of that item and add it to the running sum then move on to the next string.
+
+## Puzzle 2
+
+For this puzzle, I made two implementations to try to speed up the execution time. Both operate on the same principles but use different data types to implement them.
+
+### Implementation 1
+
+For every group of 3 strings in the vector `sacks` I created 2 sets to store each character in the first two strings, one set for the first string, another for the second string. Then for every character in the third string, check if that character appears in **_both_** sets, if it does then it is the desired character for this group of strings. Calculate the priority of that item and add it to the running sum and move to the next group.
+
+### Implementation 2
+
+This implementation relies on the same principle as implementation 1 but does not use the set class to implement it. Rather, for the first two strings in each group, create a new string that will contain all the characters in the given string once. For example, the string `aabbCcccdDfff` will be converted into the string `abCcdDf`. After this is done for the first 2 strings in the group of 3, the rest of the implementation is the same as above.
+
+### Implementation differences
+
+Both implementations calculate the same value but implementation 2 runs significantly faster. Originally I was running this in the CLion IDE and the execution time for implementation 1 was above 2 ms while the execution time for implementation 2 is around 0.15-0.2 ms, yielding an almost 10x improvement. However, when running the program directly from the terminal, implementation 1 runs in about 0.88 ms while implementation 2 still runs in about 0.15-0.2 ms. 
+
+Another potential way to improve the runtime of implementation 1 would be to use an unordered set instead of an ordered set but this has not been tested.
