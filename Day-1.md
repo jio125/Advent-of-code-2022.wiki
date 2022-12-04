@@ -34,6 +34,8 @@ This list represents the Calories of the food carried by five Elves:
 
 Find the Elf carrying the most Calories. **How many total Calories is that Elf carrying?**
 
+***
+
 # Puzzle 2
 
 By the time you calculate the answer to the Elves' question, they've already realized that the Elf carrying the most Calories of food might eventually run out of snacks.
@@ -43,3 +45,11 @@ To avoid this unacceptable situation, the Elves would instead like to know the t
 In the example above, the top three Elves are the fourth Elf (with 24000 Calories), then the third Elf (with 11000 Calories), then the fifth Elf (with 10000 Calories). The sum of the Calories carried by these three elves is 45000.
 
 Find the top three Elves carrying the most Calories. **How many Calories are those Elves carrying in total?**
+
+***
+
+# Implementation Notes
+
+## Puzzle 1 & 2
+
+To keep track of how many calories each elf has, I created an elf class with a private vector of ints that holds the number of calories for each item the elf is carrying, a public function to add items to the vector, and a public function to find the sum of each elf's calories. As the file is read, each elf that is read is added to a vector of elves. Once the file is fully read, iterate through each elf in the vector to find the 3 largest calorie elves and prints the largest and the sum of the 3 largest elves.
