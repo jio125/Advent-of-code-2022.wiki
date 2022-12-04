@@ -35,6 +35,8 @@ In this example, if you were to follow the strategy guide, you would get a total
 
 **What would your total score be if everything goes exactly according to your strategy guide?**
 
+***
+
 # Puzzle 2
 
 The Elf finishes helping with the tent and sneaks back over to you. "Anyway, the second column says how the round needs to end: X means you need to lose, Y means you need to end the round in a draw, and Z means you need to win. Good luck!"
@@ -50,3 +52,15 @@ The total score is still calculated in the same way, but now you need to figure 
 Now that you're correctly decrypting the ultra top secret strategy guide, you would get a total score of 12.
 
 Following the Elf's instructions for the second column, **what would your total score be if everything goes exactly according to your strategy guide?**
+
+***
+
+# Implementation notes
+
+## Puzzle 1
+
+The input file is read 2 characters at a time, storing the opponent's move and my move. The moves are decoded in a switch statement that adds the scores for what I throw and for the outcome of the game to the total score.
+
+## Puzzle 2
+
+The input file is again read 2 characters at a time, storing the opponent's move and the desired outcome. This time, the switch statement decodes what I should throw based on the opponent's throw and the desired outcome and then adds the appropriate score to the total score. 
