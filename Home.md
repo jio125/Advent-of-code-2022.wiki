@@ -1,4 +1,4 @@
-# Welcome to the Advent-of-code-2022 wiki!
+# Welcome to my Advent-of-code-2022 wiki!
 
 ## The scenario
 
@@ -11,3 +11,5 @@ Collect stars by solving puzzles. Two puzzles will be made available on each day
 ## How to use the wiki
 
 Each day has its own dedicated page with each of its puzzles. Comments on the implementation come after both puzzles.
+
+All credit for the puzzles goes to [Advent of Code](https://adventofcode.com/2022).
